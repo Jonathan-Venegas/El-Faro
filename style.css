@@ -1,0 +1,288 @@
+/* Estilos generales */
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+/* Encabezado */
+header {
+    background-color: #1a365d;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: white;
+    padding: 5px;
+}
+
+header h1 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Navegación */
+nav {
+    background-color: #2b6cb0;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 20px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Contenido principal */
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+section {
+    margin-bottom: 50px;
+    padding-top: 20px;
+    scroll-margin-top: 70px;
+}
+
+h2 {
+    border-bottom: 2px solid #2b6cb0;
+    padding-bottom: 5px;
+    color: #1a365d;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #edf2f7;
+    color: #2d3748;
+}
+
+.col-titulo { width: 25%; }
+.col-categoria { width: 15%; }
+.col-texto { width: 60%; }
+
+/* Multimedia */
+.multimedia-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    align-items: flex-start;
+}
+
+.media-box {
+    flex: 1;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+}
+
+.media-box video, 
+.media-box audio {
+    width: 100%;
+}
+
+.media-descripcion {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1a365d;
+    color: white;
+    margin-top: 40px;
+}
+
+/* =========================================
+   GALERÍA DE PDF
+   ========================================= */
+.pdf-gallery {
+    display: grid;
+    /* Esto crea columnas automáticas que se adaptan al tamaño de la pantalla */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.pdf-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px 10px;
+    text-align: center;
+    text-decoration: none; /* Quita el subrayado del enlace */
+    color: #1a365d;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Efecto al pasar el mouse por encima */
+.pdf-card:hover {
+    transform: translateY(-5px); /* Levanta un poco la tarjeta */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Agrega una sombra */
+    border-color: #2b6cb0;
+}
+
+/* Estilos para la imagen de portada del PDF */
+.pdf-thumb {
+    width: 100%;        /* Ocupa todo el ancho disponible de la tarjeta */
+    height: auto;       /* Mantiene la proporción original de la imagen */
+    border-radius: 4px; /* Suaviza un poco las esquinas de la imagen */
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Le da un ligero relieve a la portada */
+    border: 1px solid #eee; /* Un borde sutil por si la portada es muy blanca */
+}
+
+.pdf-title {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+/* Estilos para videos incrustados de YouTube */
+.youtube-video {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Mantiene la proporción perfecta del video */
+    margin-bottom: 15px; /* Separa un video del otro */
+    border-radius: 5px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO (Teléfonos y Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* Centrar el encabezado y apilar el logo y el texto */
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    /* Convertir el menú horizontal en botones apilados */
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    nav a {
+        margin: 0;
+        padding: 10px;
+        background-color: #1a365d;
+        border-radius: 5px;
+    }
+
+    /* Quitar márgenes laterales grandes en el contenido principal */
+    main {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    /* Apilar los videos y audios uno sobre otro */
+    .multimedia-container {
+        flex-direction: column;
+    }
+
+    /* Adaptación de tablas para pantallas pequeñas */
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    /* Ocultar la fila de encabezados en móviles para ahorrar espacio */
+    thead {
+        display: none;
+    }
+
+    /* Separar visualmente cada noticia como si fuera una tarjeta */
+    tr {
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    td {
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Quitar la línea inferior del último elemento de la tarjeta */
+    td:last-child {
+        border-bottom: none;
+    }
+
+    /* Dar estilos específicos a la categoría para que destaque */
+    td:nth-child(2) {
+        color: #2b6cb0;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+    /* Añade un margen más grande para celular */
+    section {
+        scroll-margin-top: 200px; 
+    }
+
+    /* Estilo para los enlaces dentro de las tablas de noticias */
+    td a {
+    color: #1a365d;
+    text-decoration: none;
+    }
+
+    td a:hover {
+    text-decoration: underline;
+    color: #2b6cb0;
+    }
+}
